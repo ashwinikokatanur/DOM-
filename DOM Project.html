@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie - Restaurant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fffaf3;
+    color: #333;
+}
+
+header {
+    background: #ff5722;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(#0007, #0007),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400')
+    center/cover;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff5722;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.menu {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.menu h2 {
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px #0002;
+    padding-bottom: 20px;
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 15px;
+}
+
+.food-card p {
+    color: #ff5722;
+    font-weight: bold;
+}
+
+.food-card button {
+    margin-top: 15px;
+}
+
+.cart {
+    text-align: center;
+    padding: 40px;
+    background: #ffe4d6;
+}
+
+.contact {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍔 Foodie</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+        <a href="#cart">Cart 🛒</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Delicious Food For You</h1>
+    <p>Fresh, Tasty & Healthy Food Every Day!</p>
+    <a href="#menu" class="btn">Order Now</a>
+</section>
+
+<section class="menu" id="menu">
+    <h2>Our Popular Foods 🍕</h2>
+
+    <div class="food-container">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500">
+            <h3>Cheese Burger</h3>
+            <p>₹149</p>
+            <button class="btn" onclick="addCart('Cheese Burger',149)">Add to Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo- pizza-?w=500" onerror="this.src='https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500'">
+            <h3>Pizza</h3>
+            <p>₹249</p>
+            <button class="btn" onclick="addCart('Pizza',249)">Add to Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500">
+            <h3>Noodles</h3>
+            <p>₹129</p>
+            <button class="btn" onclick="addCart('Noodles',129)">Add to Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500">
+            <h3>Special Pizza</h3>
+            <p>₹299</p>
+            <button class="btn" onclick="addCart('Special Pizza',299)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="cart" id="cart">
+    <h2>🛒 Your Shopping Cart</h2>
+    <div id="cart-items">No items added yet.</div>
+    <h3 id="total">Total: ₹0</h3>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: foodie@gmail.com</p>
+    <p>Phone: +91 9876543210</p>
+</section>
+
+<footer>
+    <p>© 2026 Foodie Restaurant | All Rights Reserved</p>
+</footer>
+
+<script>
+let total = 0;
+let cart = [];
+
+function addCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    updateCart();
+}
+
+function updateCart() {
+    let items = document.getElementById("cart-items");
+
+    items.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        items.innerHTML += `
+            <p>${item.name} - ₹${item.price}
+            <button onclick="removeCart(${index})">Remove</button></p>
+        `;
+    });
+
+    document.getElementById("total").innerText =
+        "Total: ₹" + total;
+}
+
+function removeCart(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+</script>
+
+</body>
+</html>
